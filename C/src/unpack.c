@@ -366,6 +366,8 @@ static At9Status ReadSpectra(Channel* channel, BitReaderCxt* br)
 		if (precision <= maxHuffPrecision)
 		{
 			const HuffmanCodebook* huff = &HuffmanSpectrum[channel->CodebookSet[i]][precision][QuantUnitToCodebookIndex[i]];
+			// Reject any frames with bad codebook lookups
+			if (!huff->Lookup) return ERR_UNPACK_INVALID_CODEBOOK;
 			const int groupCount = subbandCount >> huff->ValueCountPower;
 			for (int j = 0; j < groupCount; j++)
 			{
